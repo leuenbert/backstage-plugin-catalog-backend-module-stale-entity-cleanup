@@ -1,0 +1,81 @@
+{
+  "name": "backstage-plugin-catalog-backend-module-stale-entity-cleanup",
+  "version": "0.1.0",
+  "description": "Backstage catalog backend module that removes registered locations whose target no longer exists, and orphaned entities, after a grace period.",
+  "keywords": [
+    "backstage",
+    "backstage-plugin",
+    "catalog"
+  ],
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/leuenbert/backstage-plugin-catalog-backend-module-stale-entity-cleanup#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/leuenbert/backstage-plugin-catalog-backend-module-stale-entity-cleanup"
+  },
+  "backstage": {
+    "role": "backend-plugin-module",
+    "pluginId": "catalog",
+    "pluginPackage": "@backstage/plugin-catalog-backend"
+  },
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "publishConfig": {
+    "main": "dist/index.cjs.js",
+    "types": "dist/index.d.ts"
+  },
+  "files": [
+    "config.d.ts",
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "backstage-cli package build",
+    "clean": "backstage-cli package clean",
+    "lint": "backstage-cli package lint",
+    "test": "backstage-cli package test",
+    "tsc": "tsc",
+    "prepack": "backstage-cli package prepack",
+    "postpack": "backstage-cli package postpack"
+  },
+  "dependencies": {
+    "@backstage/backend-plugin-api": "^1.12.1",
+    "@backstage/catalog-client": "^1.16.5",
+    "@backstage/catalog-model": "^1.10.4",
+    "@backstage/config": "^1.3.12",
+    "@backstage/errors": "^1.4.1",
+    "@backstage/plugin-catalog-node": "^4.0.0",
+    "@backstage/types": "^1.2.3",
+    "glob": "^14.0.0",
+    "knex": "^3.0.0"
+  },
+  "devDependencies": {
+    "@backstage/backend-test-utils": "^1.13.0",
+    "@backstage/cli": "^0.37.0",
+    "@backstage/cli-defaults": "^0.1.9",
+    "@jest/environment-jsdom-abstract": "^30.5.0",
+    "@types/jest": "^30",
+    "@types/node": "^24.0.0",
+    "eslint": "^8.57.1",
+    "jest": "^30.5.0",
+    "jsdom": "^27",
+    "prettier": "^3.0.0",
+    "typescript": "~5.9.0"
+  },
+  "configSchema": "config.d.ts",
+  "packageManager": "yarn@4.18.1",
+  "prettier": "@backstage/cli/config/prettier",
+  "dependenciesMeta": {
+    "@swc/core": {
+      "built": true
+    },
+    "better-sqlite3": {
+      "built": true
+    },
+    "esbuild": {
+      "built": true
+    }
+  }
+}
